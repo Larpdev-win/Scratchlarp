@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scratch Lehrplan</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1f2540;--mut:#626a87;--line:#e3e7f2;--acc:#0b8579;--ok:#2f9e5b;--go:#ff8c1a;--lnk:#0a6b61;--goal:#eef3ff;--task:#fff6dc;--warn:#ffeeee;--quiz:#e6f6f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a1f;--card:#1d262d;--ink:#e9f1f0;--mut:#9fb0b3;--line:#33424a;--lnk:#6fd6c8;--goal:#1f2d45;--task:#3a3320;--warn:#3d2326;--quiz:#17352f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a1f;--card:#1d262d;--ink:#e9f1f0;--mut:#9fb0b3;--line:#33424a;--lnk:#6fd6c8;--goal:#1f2d45;--task:#3a3320;--warn:#3d2326;--quiz:#17352f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--acc);z-index:11}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--lnk)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.go,button.go{background:var(--go);border-color:var(--go);color:#201000;font-weight:700}
+.btn.pri,button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #4c97ff;outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--acc);color:#fff;display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;margin-right:auto}
+#menu{display:none}
+nav{display:flex;gap:4px;order:3;width:100%;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+nav a.on{background:#ffffff30;font-weight:700}
+.layout{display:flex;max-width:1180px;margin:0 auto;align-items:flex-start}
+aside{width:290px;flex:none;position:sticky;top:112px;max-height:calc(100vh - 112px);overflow-y:auto;padding:16px 8px 30px 16px}
+aside h4{margin:16px 0 4px;font-size:.78rem;text-transform:uppercase;color:var(--mut)}
+aside a{display:flex;gap:8px;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.35}
+aside a:hover{background:var(--card)}aside a.on{background:var(--acc);color:#fff}
+.num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.done .num{background:var(--ok);color:#fff}
+main{flex:1;min-width:0;padding:20px 16px 70px;max-width:860px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px 22px}
+.hero{background:linear-gradient(135deg,#0b8579,#2f80c8);color:#fff;border-radius:18px;padding:24px}
+.hero h1{margin:0 0 4px;font-size:clamp(1.5rem,4vw,2.1rem)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar{height:10px;background:#8883;border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#ffd94a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--acc));border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);display:block}
+.tile:hover{box-shadow:0 6px 18px #1f254022}.tile b{display:block}.tile span{color:var(--mut);font-size:.9rem}
+.tile .bar i{background:var(--c)}
+.crumb{color:var(--mut);font-size:.88rem;margin:16px 0 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+h2{margin:22px 0 10px;line-height:1.3}h3{margin:22px 0 6px;font-size:1.08rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:650}.body{padding:2px 16px 14px;border-top:1px solid var(--line)}
+.frame{width:100%;max-width:560px;aspect-ratio:485/402;border:0;border-radius:12px;background:#fff;margin-top:12px;display:block}
+input[type=url]{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line)}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0}
+.goal{background:var(--goal)}.task{background:var(--task)}.warn{background:var(--warn)}.quiz{background:var(--quiz)}
+.quiz button{display:block;margin:6px 0;white-space:normal;text-align:left;border-radius:10px}
+.quiz button.right{background:#d6f4e0;color:#1f2540;border-color:var(--ok)}.quiz button.wrong{background:#ffd9d9;color:#1f2540;border-color:#d44}
+.done-l{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:10px}
+.done-l input{width:20px;height:20px}
+.script{overflow-x:auto;padding:8px 0;margin:8px 0;font-size:.84rem;font-weight:600;color:#fff}
+.stack{display:flex;flex-direction:column;align-items:flex-start;width:max-content}.stack+.stack{margin-top:18px}
+.blk{padding:6px 10px;border-radius:5px;margin-bottom:2px;display:flex;gap:5px;align-items:center;box-shadow:inset 0 -2px 0 #0003}
+.hat{border-radius:18px 18px 5px 5px;padding-top:9px}
+.c{border-radius:6px;margin-bottom:2px;display:flex;flex-direction:column;align-items:flex-start;background:#ffab19}
+.c>.blk{box-shadow:none;margin:0}
+.inner{margin-left:16px;background:var(--card);padding:2px 0 0 2px;min-height:20px;min-width:150px;border-radius:5px 0 0 5px;display:flex;flex-direction:column;align-items:flex-start;align-self:stretch}
+.foot{height:12px}
+.in{background:#fff;color:#333;border-radius:99px;padding:0 8px;display:inline-flex;gap:4px;align-items:center;min-height:20px}
+.dd{background:#0002;border-radius:5px;padding:0 6px}
+.bool{background:#0000002e;color:#fff;padding:1px 12px;display:inline-flex;gap:4px;align-items:center;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+.in:has(>.in,>.dd,>.bool){background:#40a840;color:#fff}.in .in{color:#333}.in .in:has(>.in,>.dd,>.bool){color:#fff}.in>.bool{background:#2d862d}
+.M{background:#4c97ff}.L{background:#9966ff}.K{background:#cf63cf}.E{background:#e0a800}.S{background:#ffab19}.F{background:#4cb0d6}.O{background:#59c059}.V{background:#ff8c1a}.T{background:#ff661a}.B{background:#ff6680}.P{background:#0fbd8c}
+.c.S{background:#ffab19}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem}
+td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+input[type=search]{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);margin-bottom:10px}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.ref .script{margin:0;padding:2px 0}
+.stagebox{position:relative;width:100%;max-width:480px;aspect-ratio:4/3;background:#fff;border:2px solid var(--acc);border-radius:10px;touch-action:none;cursor:crosshair;overflow:hidden}
+.stagebox:before,.stagebox:after{content:"";position:absolute;background:#c9cde0}
+.stagebox:before{left:50%;top:0;bottom:0;width:1px}.stagebox:after{top:50%;left:0;right:0;height:1px}
+.dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#ff6680;left:50%;top:50%;z-index:1}
+a{color:var(--lnk)}
+#printall{display:none}
+@media(max-width:860px){
+.long{display:none}.top{gap:8px;padding:8px 12px}.logo{font-size:1rem}.top .btn,.top button{padding:6px 11px}
+#menu{display:inline-flex}
+aside{display:none;position:fixed;inset:0;top:0;z-index:20;width:100%;max-height:none;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.side-btn{display:none}
+body.menu aside{display:block}
+.panel{padding:4px 14px 18px}
+}
+@media print{.top,aside,main,.quiz,.done-l,.tryit{display:none}#printall{display:block;padding:10px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+input[type=url],input[type=search]{background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="top">
+<button id="menu" aria-label="Lektionen anzeigen">☰</button>
+<a class="logo" href="#home">🧩 Scratch Lehrplan</a>
+<a class="btn go ed" href="https://scratch.mit.edu/projects/editor/" target="_blank">▶ Scratch<span class="long"> öffnen</span></a>
+<nav id="nav"></nav>
+</div>
+<div class="layout"><aside id="side"></aside><main id="view"></main></div>
+<div id="printall"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* Blockschrift: (…) Eingabefeld, […] Auswahlmenü, «…» Bedingung */
+function inl(t){
+  let o="";
+  for(const ch of t){
+    if(ch==="(")o+='<span class="in">';
+    else if(ch==="[")o+='<span class="dd">';
+    else if(ch==="«")o+='<span class="bool">';
+    else if(ch===")"||ch==="»")o+="</span>";
+    else if(ch==="]")o+=" ▾</span>";
+    else o+=esc(ch);
+  }
+  return o.replace(/>([^<]+)(?=<)/g,(m,x)=>x.trim()?"><span>"+x.trim()+"</span>":m)
+          .replace(/^([^<]+)/,m=>"<span>"+m.trim()+"</span>")
+          .replace(/(<\/span>)([^<]+)$/,(m,a,x)=>a+"<span>"+x.trim()+"</span>");
+}
+/* Zeile: "X Text"  X = Farbkategorie. "{" öffnet eine Klammer, "}" schließt, "} sonst {" */
+function script(src){
+  let h='<div class="script"><div class="stack">',open=[];
+  for(let l of src.split("\n")){
+    l=l.trim(); if(!l){h+='</div><div class="stack">';continue}
+    if(l==="}"){const k=open.pop();h+='</div><div class="foot"></div></div>';continue}
+    if(l==="} sonst {"){h+='</div><div class="blk '+open[open.length-1]+'">sonst</div><div class="inner">';continue}
+    const k=l[0];let t=l.slice(2);
+    if(t.endsWith("{")){open.push(k);h+='<div class="c '+k+'"><div class="blk '+k+'">'+inl(t.slice(0,-1).trim())+'</div><div class="inner">';}
+    else h+='<div class="blk '+k+(/^(Wenn|Definiere)/.test(t)?" hat":"")+'">'+inl(t)+'</div>';
+  }
+  return h+"</div></div>";
+}
+
+const L=[];
+function lek(level,title,time,goal,html,task,mistake,quiz){L.push({level,title,time,goal,html,task,mistake,quiz})}
+const S=s=>script(s);
+
+/* ---------- STUFE 1 ---------- */
+lek(1,"Start: Was ist Scratch? Die Oberfläche","30 Min","Du kennst alle Bereiche des Editors und kannst ein Projekt speichern.",
+`<p>Scratch ist eine kostenlose, visuelle Programmiersprache. Statt Code zu tippen, steckst du bunte Blöcke wie Puzzleteile zusammen. Du gehst auf <b>scratch.mit.edu</b> und klickst auf <b>Entwickeln</b>.</p>
+<h3>Die Bereiche</h3>
+<table><tr><th>Bereich</th><th>Wozu?</th></tr>
+<tr><td>Blockpalette (links)</td><td>Alle Blöcke, nach Farben sortiert</td></tr>
+<tr><td>Programmierfläche (Mitte)</td><td>Hier baust du deine Skripte</td></tr>
+<tr><td>Bühne (rechts oben)</td><td>Hier läuft dein Projekt</td></tr>
+<tr><td>Figurenliste (rechts unten)</td><td>Alle Figuren; jede hat <b>eigene</b> Skripte</td></tr>
+<tr><td>Reiter Kostüme / Klänge</td><td>Aussehen malen, Töne bearbeiten</td></tr>
+<tr><td>Grüne Flagge / rotes Stoppschild</td><td>Starten und Anhalten</td></tr></table>
+<h3>Konto und Speichern</h3>
+<p>Ausprobieren geht ohne Konto. Mit Konto kannst du online speichern und veröffentlichen. Kinder sollten die Eltern dazuholen und keinen echten Namen als Benutzernamen wählen. Ohne Konto: <b>Datei → Auf deinem Computer speichern</b> (.sb3-Datei). Es gibt auch eine Offline-App.</p>
+<p><b>Sprache umstellen:</b> Weltkugel oben links.</p>`,
+"Öffne den Editor, stelle Deutsch ein, füge eine neue Figur und ein Bühnenbild hinzu und speichere das Projekt als „Mein erstes Projekt“.",
+"Skripte verschwunden? Meist ist unten rechts eine andere Figur ausgewählt.",
+["Wo läuft dein Projekt?",["Auf der Bühne","In der Blockpalette","Im Rucksack"],0]);
+
+lek(1,"Erste Skripte: Ereignisse und Bewegung","45 Min","Deine Figur reagiert auf die Flagge und auf Tasten.",
+`<p>Jedes Skript beginnt mit einem <b>Ereignisblock</b> (gelb, oben rund). Darunter steckst du Befehle. Sie werden von oben nach unten ausgeführt.</p>
+${S(`E Wenn ⚑ angeklickt wird
+M gehe zu x: (0) y: (0)
+L sage (Hallo!) für (2) Sekunden
+M gehe (100) er Schritt
+M drehe dich ↻ um (90) Grad`)}
+<h3>Tastensteuerung</h3>
+${S(`E Wenn Taste [Pfeil nach rechts] gedrückt wird
+M ändere x um (10)
+
+E Wenn Taste [Pfeil nach links] gedrückt wird
+M ändere x um (-10)`)}
+<p>Tipp: Ein Klick auf einen Block führt ihn sofort aus. So testest du alles einzeln.</p>`,
+"Ergänze Pfeil hoch und Pfeil runter. Lass die Figur beim Anklicken etwas sagen.",
+"Ohne Ereignisblock oben startet das Skript nie von selbst.",
+["Welcher Block bewegt die Figur nach links?",["ändere x um (10)","ändere x um (-10)","ändere y um (-10)"],1]);
+
+lek(1,"Die Bühne: Koordinaten und Richtung","30 Min","Du verstehst x, y und Richtungen.",
+`<p>Die Bühne ist <b>480 breit</b> und <b>360 hoch</b>. Die Mitte ist x 0, y 0. <b>x</b> geht von -240 (links) bis 240 (rechts), <b>y</b> von -180 (unten) bis 180 (oben).</p>
+<p><b>Probier es aus:</b> Tippe oder fahre über die Bühne.</p>
+<div class="stagebox" id="stage"><div class="dot" id="dot"></div></div>
+<p id="xy"><b>x: 0, y: 0</b></p>
+<p><b>Richtungen:</b> 0 = oben, 90 = rechts, 180 = unten, -90 = links.</p>
+${S(`E Wenn ⚑ angeklickt wird
+M setze Drehtyp auf [links-rechts]
+M setze Richtung auf (45) Grad
+S wiederhole fortlaufend {
+M gehe (5) er Schritt
+M pralle vom Rand ab
+}`)}`,
+"Lass die Figur nacheinander in alle vier Ecken gleiten (Block „gleite in … Sek. zu x: y:“).",
+"Figur steht auf dem Kopf? Setze den Drehtyp auf „links-rechts“.",
+["Wo liegt x: -200, y: 150?",["Oben links","Unten rechts","In der Mitte"],0]);
+
+lek(1,"Aussehen und Klang: Animationen","45 Min","Du lässt Figuren laufen, sprechen und Töne machen.",
+`<p>Eine Figur kann mehrere <b>Kostüme</b> haben. Schnelles Wechseln ergibt eine Animation, wie beim Daumenkino.</p>
+${S(`E Wenn ⚑ angeklickt wird
+S wiederhole (20) mal {
+M gehe (10) er Schritt
+L wechsle zum nächsten Kostüm
+S warte (0.1) Sekunden
+}
+K spiele Klang (Miau) ganz`)}
+<p><b>„spiele Klang ganz“</b> wartet, bis der Ton fertig ist. <b>„starte Klang“</b> läuft sofort weiter.</p>
+<p>Weitere Ideen: Effekte (Farbe, Geist, Pixel), Größe ändern, eigene Kostüme im Vektor-Modus malen.</p>`,
+"Erzähle eine kleine Geschichte mit 2 Figuren und 2 Bühnenbildern. Nutze „warte“, damit sie abwechselnd sprechen.",
+"Nach Effekten bleibt die Figur bunt oder unsichtbar: Beim Start „schalte Grafikeffekte aus“ und „zeige dich“ verwenden.",
+["Welcher Block wartet, bis der Ton fertig ist?",["starte Klang","spiele Klang ganz","stoppe alle Klänge"],1]);
+
+lek(1,"Schleifen: Dinge wiederholen","45 Min","Du kennst die drei Schleifenarten.",
+`<table><tr><th>Schleife</th><th>Wann?</th></tr><tr><td>wiederhole (10) mal</td><td>Anzahl ist bekannt</td></tr><tr><td>wiederhole fortlaufend</td><td>Spielschleife, endet nie von selbst</td></tr><tr><td>wiederhole bis «…»</td><td>bis etwas passiert</td></tr></table>
+<h3>Quadrat zeichnen (Erweiterung „Malstift“)</h3>
+${S(`E Wenn ⚑ angeklickt wird
+P lösche alles
+P schalte Stift ein
+S wiederhole (4) mal {
+M gehe (100) er Schritt
+M drehe dich ↻ um (90) Grad
+}
+P schalte Stift aus`)}
+<p>Merke: Außenwinkel = <b>360 ÷ Anzahl der Ecken</b>.</p>
+<h3>Flüssige Steuerung (besser als Tasten-Ereignisse)</h3>
+${S(`E Wenn ⚑ angeklickt wird
+S wiederhole fortlaufend {
+S falls «Taste (Pfeil nach rechts) gedrückt?», dann {
+M ändere x um (6)
+}
+S falls «Taste (Pfeil nach links) gedrückt?», dann {
+M ändere x um (-6)
+}
+}`)}`,
+"Zeichne ein Dreieck, ein Sechseck und eine Blume aus vielen gedrehten Quadraten.",
+"Blöcke nach „wiederhole fortlaufend“ sind nicht möglich. Starte dafür ein zweites Skript.",
+["Um wie viel Grad drehst du beim Sechseck?",["60","90","120"],0]);
+
+lek(1,"Bedingungen und Fühlen","60 Min","Dein Programm trifft Entscheidungen.",
+`<p>Mit <b>falls … dann … sonst</b> entscheidet das Programm. Die sechseckigen Blöcke sind <b>Bedingungen</b>: wahr oder falsch.</p>
+${S(`E Wenn ⚑ angeklickt wird
+F frage (Wie heißt die Hauptstadt von Deutschland?) und warte
+S falls «(Antwort) = (Berlin)», dann {
+L sage (Richtig!) für (2) Sekunden
+} sonst {
+L sage (Leider falsch.) für (2) Sekunden
+}`)}
+<h3>Berührungen</h3>
+${S(`E Wenn ⚑ angeklickt wird
+S wiederhole fortlaufend {
+S falls «wird (Mauszeiger) berührt?», dann {
+L ändere Effekt [Farbe] um (10)
+}
+}`)}`,
+"Baue ein Labyrinth: Berührt die Figur die Wandfarbe, geht sie zurück zum Start.",
+"Ein „falls“ ohne Schleife prüft nur einmal – meist gehört es in „wiederhole fortlaufend“.",
+["Warum steht „falls“ oft in einer Schleife?",["Damit es ständig prüft","Damit es schöner aussieht","Damit Klänge lauter sind"],0]);
+
+/* ---------- STUFE 2 ---------- */
+lek(2,"Variablen: Punkte, Leben, Zeit","45 Min","Du speicherst Werte und veränderst sie.",
+`<p>Eine <b>Variable</b> ist eine beschriftete Kiste für einen Wert. Anlegen unter <b>Variablen → Neue Variable</b>. „Für alle Figuren“ = alle dürfen sie nutzen, „Nur für diese Figur“ = jede Figur (und jeder Klon) hat ihren eigenen Wert.</p>
+${S(`E Wenn ⚑ angeklickt wird
+V setze [Punkte] auf (0)
+V setze [Zeit] auf (30)
+S wiederhole bis «(Zeit) = (0)» {
+S warte (1) Sekunden
+V ändere [Zeit] um (-1)
+}
+L sage (Zeit um!) für (2) Sekunden
+S stoppe [alles]
+
+E Wenn diese Figur angeklickt wird
+V ändere [Punkte] um (1)
+M gehe zu [Zufallsposition]`)}
+<p>Anzeige auf der Bühne: Doppelklick wechselt die Darstellung, Rechtsklick erlaubt einen Schieberegler.</p>`,
+"Baue ein Klickspiel mit Punkten, Zeit und Highscore (Highscore beim Start NICHT zurücksetzen).",
+"Vergessen, die Variable beim Start zurückzusetzen.",
+["Was macht „ändere Punkte um 1“?",["Setzt Punkte auf 1","Zählt 1 dazu","Löscht die Variable"],1]);
+
+lek(2,"Operatoren: Rechnen, Zufall, Logik, Text","45 Min","Du kombinierst Zahlen, Bedingungen und Texte.",
+`<table><tr><th>Block</th><th>Beispiel</th></tr><tr><td>Zufallszahl von … bis …</td><td>Würfel: 1 bis 6</td></tr><tr><td>und</td><td>beide müssen wahr sein</td></tr><tr><td>oder</td><td>mindestens eins wahr</td></tr><tr><td>nicht</td><td>dreht wahr/falsch um</td></tr><tr><td>mod</td><td>Rest beim Teilen: 7 mod 2 = 1</td></tr><tr><td>verbinde</td><td>Texte zusammenfügen</td></tr></table>
+<h3>Rechentrainer</h3>
+${S(`E Wenn ⚑ angeklickt wird
+V setze [a] auf (Zufallszahl von (2) bis (10))
+V setze [b] auf (Zufallszahl von (2) bis (10))
+F frage (verbinde (a) und (verbinde ( mal ) und (b))) und warte
+S falls «(Antwort) = ((a) * (b))», dann {
+L sage (Super!) für (2) Sekunden
+} sonst {
+L sage (verbinde (Richtig wäre ) und ((a) * (b))) für (2) Sekunden
+}`)}`,
+"Erweitere den Trainer auf 10 Aufgaben mit Punktestand. Prüfe mit „mod 2“, ob eine Zahl gerade ist.",
+"Blöcke in falscher Reihenfolge verschachtelt: Der innerste Block wird zuerst berechnet.",
+["Was ergibt 10 mod 3?",["3","1","0"],1]);
+
+lek(2,"Nachrichten und Szenen","45 Min","Figuren verständigen sich untereinander.",
+`<p>Mit <b>sende … an alle</b> gibt eine Figur ein Signal. Jede Figur mit „Wenn ich … empfange“ reagiert.</p>
+${S(`E Wenn diese Figur angeklickt wird
+E sende [Spielstart] an alle
+
+E Wenn ich [Spielstart] empfange
+L wechsle zu Bühnenbild [Wald]
+L zeige dich`)}
+<p><b>„sende … und warte“</b> macht erst weiter, wenn alle Empfänger fertig sind. Ideal für Dialoge und Levelwechsel.</p>`,
+"Baue ein Menü mit Startknopf, das ins Spiel wechselt. Bei 0 Leben erscheint „Game Over“.",
+"Nachrichten klar benennen: „Level2“ statt „Nachricht1“.",
+["Wer kann eine Nachricht empfangen?",["Nur der Absender","Alle Figuren und die Bühne","Nur die Bühne"],1]);
+
+lek(2,"Klone: viele Objekte aus einer Figur","60 Min","Du erzeugst Gegner, Münzen oder Geschosse.",
+`<p>Ein <b>Klon</b> ist eine Kopie während des Spiels. Maximal 300 Klone gleichzeitig – deshalb wieder löschen!</p>
+${S(`E Wenn ⚑ angeklickt wird
+L verstecke dich
+S wiederhole fortlaufend {
+S erzeuge Klon von [mir selbst]
+S warte (1) Sekunden
+}
+
+S Wenn ich als Klon entstehe
+M gehe zu x: (Zufallszahl von (-220) bis (220)) y: (170)
+L zeige dich
+S wiederhole bis ««wird (Korb) berührt?» oder «(y-Position) < (-160)»» {
+M ändere y um (-5)
+}
+S falls «wird (Korb) berührt?», dann {
+V ändere [Punkte] um (1)
+}
+S lösche diesen Klon`)}`,
+"Füge schlechte Äpfel hinzu, die ein Leben kosten. Mache das Spiel mit steigenden Punkten schneller.",
+"Das Original klont sich mit: Original verstecken und Klon-Logik nur unter „Wenn ich als Klon entstehe“.",
+["Wie viele Klone gehen gleichzeitig?",["30","300","unbegrenzt"],1]);
+
+lek(2,"Listen: viele Werte speichern","60 Min","Du verwaltest Inventare, Namen und Fragen.",
+`<p>Eine <b>Liste</b> speichert viele Werte mit Nummern (ab 1).</p>
+${S(`E Wenn ⚑ angeklickt wird
+V lösche alles aus [Inventar]
+V füge (Schwert) zu [Inventar] hinzu
+V füge (Apfel) zu [Inventar] hinzu
+L sage (Element (1) von [Inventar]) für (2) Sekunden
+V setze [i] auf (1)
+S wiederhole (Länge von [Inventar]) mal {
+L sage (Element (i) von [Inventar]) für (1) Sekunden
+V ändere [i] um (1)
+}`)}`,
+"Quiz mit zwei Listen „Fragen“ und „Antworten“: gleiche Nummer = zusammengehörig.",
+"Zähler i vor der Schleife nicht auf 1 gesetzt.",
+["Mit welcher Nummer beginnt eine Scratch-Liste?",["0","1","-1"],1]);
+
+lek(2,"Eigene Blöcke (Funktionen)","60 Min","Du vermeidest doppelten Code.",
+`<p>Unter <b>Meine Blöcke</b> baust du eigene Befehle, auch mit Eingaben (Parametern).</p>
+${S(`B Definiere Vieleck (Ecken) (Länge)
+P schalte Stift ein
+S wiederhole (Ecken) mal {
+M gehe (Länge) er Schritt
+M drehe dich ↻ um ((360) / (Ecken)) Grad
+}
+P schalte Stift aus
+
+E Wenn ⚑ angeklickt wird
+P lösche alles
+B Vieleck (3) (80)
+B Vieleck (8) (40)`)}
+<p>Häkchen <b>„Ohne Bildschirmaktualisierung“</b>: Der Block läuft auf einen Schlag – super für Zeichnen und Berechnungen.</p>`,
+"Baue einen Block „Haus (Größe)“ und zeichne eine ganze Straße.",
+"Ein „warte“ oder eine Endlosschleife in einem Block ohne Bildschirmaktualisierung kann das Projekt einfrieren.",
+["Wozu dienen eigene Blöcke?",["Code wiederverwenden","Figuren löschen","Klänge aufnehmen"],0]);
+
+/* ---------- STUFE 3 ---------- */
+lek(3,"Spielphysik: Schwerkraft und Springen","90 Min","Du programmierst einen Jump-’n’-Run-Charakter.",
+`<p>Die Variable <b>vy</b> ist die Geschwindigkeit nach oben. Die Schwerkraft zieht jede Runde 1 ab. Der Boden ist eine eigene Figur namens „Boden“. Die Spielfigur startet darüber.</p>
+${S(`E Wenn ⚑ angeklickt wird
+M gehe zu x: (0) y: (100)
+V setze [vy] auf (0)
+S wiederhole fortlaufend {
+V ändere [vy] um (-1)
+M ändere y um (vy)
+S falls «wird (Boden) berührt?», dann {
+M ändere y um ((0) - (vy))
+S falls ««(vy) < (0)» und «Taste (Pfeil nach oben) gedrückt?»», dann {
+V setze [vy] auf (12)
+} sonst {
+V setze [vy] auf (0)
+}
+}
+}`)}
+<p><b>Verfeinern:</b> Laufgeschwindigkeit <b>vx</b> mit Reibung (vx × 0.8) fühlt sich weicher an.</p>`,
+"Baue links/rechts-Bewegung mit vx ein, dazu Lava (Neustart) und ein Ziel (nächstes Level).",
+"Seitliche und senkrechte Bewegung getrennt prüfen, sonst klettert oder klebt die Figur an Wänden.",
+["Was macht die Schwerkraft im Skript?",["vy jede Runde verkleinern","x vergrößern","Klone löschen"],0]);
+
+lek(3,"Scrolling: große Welten","90 Min","Der Hintergrund bewegt sich mit.",
+`<p>Nicht der Spieler wandert, sondern die Welt. Eine Variable <b>ScrollX</b> merkt sich die Kameraposition. Nutze zwei Boden-Figuren mit 480 Breite.</p>
+${S(`E Wenn ⚑ angeklickt wird
+S wiederhole fortlaufend {
+M setze x auf (((0) - (ScrollX)) mod (480))
+}`)}
+<p>Die zweite Figur bekommt denselben Code, aber noch <b>- 480</b>. Lass die Ränder der Kostüme leicht überlappen, damit keine Lücke entsteht. Gesteuert wird nur ScrollX:</p>
+${S(`E Wenn ⚑ angeklickt wird
+V setze [ScrollX] auf (0)
+S wiederhole fortlaufend {
+S falls «Taste (Pfeil nach rechts) gedrückt?», dann {
+V ändere [ScrollX] um (5)
+}
+}`)}`,
+"Ergänze Wolken, die nur halb so schnell scrollen (Parallax-Effekt).",
+"Scratch lässt Figuren nicht komplett von der Bühne. Objekte außerhalb verstecken.",
+["Was bewegt sich beim Scrolling vor allem?",["Die Welt","Der Bildschirm","Die Maus"],0]);
+
+lek(3,"Spielzustände und saubere Struktur","60 Min","Menü, Spiel, Pause und Ende funktionieren zuverlässig.",
+`<p>Eine Variable <b>Zustand</b> sagt allen Figuren, was gerade passiert.</p>
+${S(`E Wenn ⚑ angeklickt wird
+V setze [Zustand] auf (Menü)
+E sende [Menü zeigen] an alle
+
+E Wenn Taste [p] gedrückt wird
+S falls «(Zustand) = (Spiel)», dann {
+V setze [Zustand] auf (Pause)
+} sonst {
+S falls «(Zustand) = (Pause)», dann {
+V setze [Zustand] auf (Spiel)
+}
+}`)}
+<ul><li>Pro Aufgabe ein Skript</li><li>Klare Namen für Figuren, Variablen, Nachrichten</li><li>Rechtsklick → „Aufräumen“ und Kommentare nutzen</li></ul>`,
+"Baue in eines deiner Spiele Menü, Pause und Neustart ein.",
+"Alte Klone oder Variablenwerte bleiben nach dem Neustart: alles bei „Spielstart“ zurücksetzen.",
+["Wozu die Variable Zustand?",["Alle wissen, in welcher Phase das Spiel ist","Für die Lautstärke","Für Kostüme"],0]);
+
+lek(3,"Algorithmen: Suchen und Sortieren","90 Min","Du denkst wie ein Informatiker.",
+`<h3>Lineare Suche</h3>
+${S(`E Wenn ⚑ angeklickt wird
+F frage (Wen suchst du?) und warte
+V setze [i] auf (1)
+S wiederhole bis ««(i) > (Länge von [Namen])» oder «(Element (i) von [Namen]) = (Antwort)»» {
+V ändere [i] um (1)
+}
+S falls «(i) > (Länge von [Namen])», dann {
+L sage (Nicht gefunden)
+} sonst {
+L sage (verbinde (Platz ) und (i))
+}`)}
+<h3>Bubblesort</h3>
+${S(`B Definiere sortiere
+S wiederhole (Länge von [Zahlen]) mal {
+V setze [i] auf (1)
+S wiederhole ((Länge von [Zahlen]) - (1)) mal {
+S falls «(Element (i) von [Zahlen]) > (Element ((i) + (1)) von [Zahlen])», dann {
+V setze [temp] auf (Element (i) von [Zahlen])
+V ersetze Element (i) von [Zahlen] durch (Element ((i) + (1)) von [Zahlen])
+V ersetze Element ((i) + (1)) von [Zahlen] durch (temp)
+}
+V ändere [i] um (1)
+}
+}`)}`,
+"Programmiere die binäre Suche in einer sortierten Liste und zähle die Schritte. Vergleiche mit der linearen Suche.",
+"Ohne Hilfsvariable „temp“ geht beim Tauschen ein Wert verloren.",
+["Was braucht die binäre Suche?",["Eine sortierte Liste","Klone","Den Malstift"],0]);
+
+lek(3,"Erweiterungen: Stift, Musik, Video und mehr","60 Min","Du nutzt Zusatzblöcke.",
+`<p>Unten links auf das Symbol <b>Erweiterung hinzufügen</b> klicken.</p>
+<table><tr><th>Erweiterung</th><th>Idee</th></tr><tr><td>Malstift</td><td>Zeichenprogramm, Muster, Fraktale</td></tr><tr><td>Musik</td><td>Eigene Lieder und Instrumente</td></tr><tr><td>Video-Erfassung</td><td>Bewegungsspiele mit Webcam</td></tr><tr><td>Gesichtserkennung</td><td>Filter, die dem Gesicht folgen</td></tr><tr><td>Text zu Sprache</td><td>Figuren sprechen hörbar</td></tr><tr><td>Übersetzen</td><td>Sprachlern-App</td></tr><tr><td>Makey Makey, micro:bit, LEGO</td><td>Echte Hardware steuern</td></tr></table>
+<p>Kamera nur mit Erlaubnis nutzen und keine Aufnahmen von anderen veröffentlichen.</p>`,
+"Baue ein Zeichenprogramm: Maus gedrückt = Stift an, Tasten wechseln Farbe und Dicke.",
+"Manche Erweiterungen brauchen Internet, Kamera-Freigabe oder zusätzliche Geräte.",
+["Womit zeichnet eine Figur Linien?",["Malstift","Musik","Übersetzen"],0]);
+
+lek(3,"Debugging und Leistung","45 Min","Du findest Fehler systematisch.",
+`<ol><li><b>Beschreiben:</b> Was soll passieren, was passiert wirklich?</li><li><b>Eingrenzen:</b> Skripte einzeln anklicken (leuchten gelb, wenn sie laufen).</li><li><b>Beobachten:</b> Variablen auf der Bühne anzeigen.</li><li><b>Verlangsamen:</b> kurz „warte (1) Sekunden“ einbauen.</li><li><b>Eine Änderung</b> machen, dann testen.</li></ol>
+<p><b>Turbomodus:</b> Shift + Klick auf die grüne Flagge.</p>
+<p><b>Schneller:</b> Klone löschen, große Bilder verkleinern, Berechnungen in Blöcke ohne Bildschirmaktualisierung.</p>`,
+"Lass jemanden absichtlich 3 Fehler in dein Projekt einbauen und finde sie.",
+"Viele Änderungen auf einmal – danach weiß niemand, was geholfen hat.",
+["Was hilft beim Fehlersuchen am meisten?",["Alles neu bauen","Variablen anzeigen und schrittweise testen","Lauter stellen"],1]);
+
+lek(3,"Community, Cloud-Variablen und nächste Schritte","45 Min","Du veröffentlichst verantwortungsvoll und planst weiter.",
+`<ul><li><b>Veröffentlichen:</b> Anleitung und „Anmerkungen und Danksagungen“ ausfüllen.</li><li><b>Remix:</b> erlaubt und erwünscht – nenne die Originalautoren.</li><li><b>Rucksack:</b> Skripte und Figuren zwischen Projekten mitnehmen (mit Konto).</li><li><b>Cloud-Variablen (☁):</b> speichern Werte online, z. B. Bestenlisten. Nur Zahlen, höchstens 10 pro Projekt, und nicht für „New Scratcher“.</li><li><b>Sicherheit:</b> keine persönlichen Daten, freundlich kommentieren, Verstöße melden.</li></ul>
+<h3>Wie weiter?</h3><p>Python (z. B. mit dem Modul turtle), JavaScript für Webseiten, MakeCode für micro:bit und Minecraft Education, später Godot für Spiele.</p>
+<p>Hinweis: Eine neue Version „Scratch 4.0“ ist angekündigt. Aussehen und einzelne Funktionen können sich ändern.</p>`,
+"Abschlussprojekt: eigenes Spiel mit Menü, 3 Leveln, Punkten, Klonen und eigenen Blöcken. Lass 2 Personen testen.",
+"Fremde Bilder oder Musik ohne Erlaubnis verwenden.",
+["Was kann eine Cloud-Variable speichern?",["Nur Zahlen","Bilder","Videos"],0]);
+
+const P=[
+["🍎 Apfelfänger (Stufe 1–2)",["Bühnenbild wählen, Figuren „Korb“ und „Apfel“ anlegen","Korb folgt der Maus: fortlaufend „setze x auf Maus x-Position“","Apfel mit Klonen fallen lassen (Lektion 10)","Variablen Punkte und Leben","Bei Leben = 0: „Game Over“ und alles stoppen"]],
+["🌀 Labyrinth (Stufe 1)",["Labyrinth als eigene Figur malen, Wände in einer Farbe","Figur klein machen, Steuerung mit Pfeiltasten","Wandberührung: zurück zum Start","Zielfarbe: nächstes Kostüm des Labyrinths","Stoppuhr für die Bestzeit"]],
+["🧠 Quiz-Show (Stufe 2)",["Listen „Fragen“ und „Antworten“","Zähler für die Fragennummer","frage … und warte, Antwort vergleichen","Punkte zählen, Töne für richtig/falsch","Am Ende Bewertung mit falls/sonst"]],
+["🚀 Weltraum-Shooter (Stufe 2)",["Raumschiff mit Pfeiltasten","Leertaste: Laser-Klon fliegt nach oben","Gegner-Klone kommen von oben","Treffer prüfen, Explosion als Kostümanimation","Wartezeit zwischen Schüssen und steigende Schwierigkeit"]],
+["🏃 Plattformer (Stufe 3)",["Schwerkraft und Sprung (Lektion 13)","Level als Kostüme einer Figur „Boden“","Wände und Decken getrennt prüfen","Münzen, Gegner, Checkpoints","Menü, Pause, Abspann"]],
+["🎨 Fraktal-Baum (Stufe 3)",["Erweiterung Malstift","Eigener Block „Ast (Länge)“","Wenn Länge > 5: gehen, drehen, Block ruft sich selbst auf","Beide Äste zeichnen und zum Ausgangspunkt zurück","Winkel per Schieberegler ändern"]]];
+const R=`M gehe (10) er Schritt|Bewegt in Blickrichtung
+M drehe dich ↻ um (15) Grad|Dreht im Uhrzeigersinn
+M gehe zu x: (0) y: (0)|Springt an eine Stelle
+M gleite in (1) Sek. zu x: (0) y: (0)|Bewegt sich weich dorthin
+M setze Richtung auf (90) Grad|Legt die Blickrichtung fest
+M ändere x um (10)|Verschiebt waagerecht
+M ändere y um (10)|Verschiebt senkrecht
+M pralle vom Rand ab|Dreht am Bühnenrand um
+L sage (Hallo!) für (2) Sekunden|Sprechblase
+L wechsle zum nächsten Kostüm|Für Animationen
+L setze Größe auf (100)|Größe in Prozent
+L zeige dich|Macht die Figur sichtbar
+L verstecke dich|Macht die Figur unsichtbar
+L ändere Effekt [Farbe] um (25)|Grafikeffekt
+K spiele Klang (Miau) ganz|Spielt und wartet
+K starte Klang (Miau)|Spielt und macht sofort weiter
+E Wenn ⚑ angeklickt wird|Programmstart
+E Wenn Taste [Leertaste] gedrückt wird|Reagiert auf Tasten
+E sende [Start] an alle|Nachricht verschicken
+E Wenn ich [Start] empfange|Nachricht empfangen
+S warte (1) Sekunden|Pause
+S wiederhole (10) mal|Zählschleife
+S wiederhole fortlaufend|Endlosschleife
+S falls «…», dann|Entscheidung
+S warte bis «…»|Wartet auf eine Bedingung
+S erzeuge Klon von [mir selbst]|Neuer Klon
+S lösche diesen Klon|Entfernt den Klon
+S stoppe [alles]|Beendet Skripte
+F wird (Mauszeiger) berührt?|Berührung prüfen
+F frage (Wie heißt du?) und warte|Eingabe holen
+F Antwort|Letzte Eingabe
+F Taste (Leertaste) gedrückt?|Taste prüfen
+F Maus x-Position|Position der Maus
+F Stoppuhr|Sekunden seit Start
+O Zufallszahl von (1) bis (10)|Zufall
+O verbinde (Apfel) und (Baum)|Texte zusammenfügen
+O (7) mod (2)|Rest beim Teilen
+O «…» und «…»|Beides wahr
+O nicht «…»|Umkehren
+V setze [Punkte] auf (0)|Wert festlegen
+V ändere [Punkte] um (1)|Wert erhöhen oder senken
+T füge (Ding) zu [Liste] hinzu|An Liste anhängen
+T Element (1) von [Liste]|Wert aus der Liste lesen
+T Länge von [Liste]|Anzahl der Einträge
+B Definiere springe|Eigener Block
+P schalte Stift ein|Figur zeichnet
+P lösche alles|Zeichnungen entfernen`.split("\n").map(x=>x.split("|"));
+const CAT={M:"Bewegung",L:"Aussehen",K:"Klang",E:"Ereignisse",S:"Steuerung",F:"Fühlen",O:"Operatoren",V:"Variablen",T:"Listen",B:"Meine Blöcke",P:"Malstift"};
+function refs(q){q=q.toLowerCase();const f=R.filter(r=>(r[0].slice(2)+" "+r[1]+" "+CAT[r[0][0]]).toLowerCase().includes(q));$("#reflist").innerHTML=f.map(r=>`<div class="ref">${script(r[0])}<div><b>${CAT[r[0][0]]}:</b> ${r[1]}</div></div>`).join("")||"<p>Nichts gefunden.</p>"}
+
+
+const HELP=`<h2>Fehlerhilfe</h2><table><tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td>Nichts passiert</td><td>Ereignisblock oben? Grüne Flagge geklickt? Richtige Figur?</td></tr>
+<tr><td>Figur bleibt verschwunden</td><td>Beim Start „zeige dich“</td></tr>
+<tr><td>Punkte starten nicht bei 0</td><td>Beim Start „setze Punkte auf 0“</td></tr>
+<tr><td>Berührung wird nicht erkannt</td><td>Prüfung in eine Schleife setzen, Farbe mit der Pipette wählen</td></tr>
+<tr><td>Tasten reagieren verzögert</td><td>„wiederhole fortlaufend“ mit „Taste gedrückt?“</td></tr>
+<tr><td>Spiel wird langsam</td><td>Klone löschen</td></tr>
+<tr><td>Nachricht löst nichts aus</td><td>Sender und Empfänger müssen dieselbe Nachricht wählen</td></tr></table>
+<h2>Glossar</h2><table>
+<tr><td><b>Skript</b></td><td>Zusammengesteckte Blöcke</td></tr><tr><td><b>Sprite / Figur</b></td><td>Objekt auf der Bühne</td></tr><tr><td><b>Ereignis</b></td><td>Auslöser für ein Skript</td></tr><tr><td><b>Schleife</b></td><td>Wiederholung</td></tr><tr><td><b>Bedingung</b></td><td>Aussage, die wahr oder falsch ist</td></tr><tr><td><b>Variable</b></td><td>Speicher für einen Wert</td></tr><tr><td><b>Algorithmus</b></td><td>Schritt-für-Schritt-Lösung</td></tr><tr><td><b>Bug</b></td><td>Programmfehler</td></tr><tr><td><b>Remix</b></td><td>Weiterentwicklung eines fremden Projekts</td></tr></table>`;
+
+const TEACH=`<h2>Kursplan (12 Wochen)</h2><table><tr><th>Woche</th><th>Lektionen</th><th>Ergebnis</th></tr>
+${[["1","1–2","Erste Steuerung"],["2","3–4","Animierte Geschichte"],["3","5","Zeichnungen"],["4","6","Labyrinth"],["5","7–8","Klickspiel, Rechentrainer"],["6","9–10","Apfelfänger"],["7","11–12","Quiz-Show"],["8","13","Sprungfigur"],["9","14–15","Scrolling-Level mit Menü"],["10","16","Sortieren und Suchen"],["11","17–18","Erweiterungen, Fehlersuche"],["12","19","Abschlussprojekt vorstellen"]].map(r=>"<tr><td>"+r.join("</td><td>")+"</td></tr>").join("")}</table>
+<h2>Bewertung eines Projekts</h2><table><tr><th>Kriterium</th><th>Punkte</th></tr><tr><td>Funktioniert ohne Fehler</td><td>0–5</td></tr><tr><td>Sinnvolle Schleifen, Bedingungen, Variablen</td><td>0–5</td></tr><tr><td>Übersicht und Benennung</td><td>0–3</td></tr><tr><td>Kreativität und Gestaltung</td><td>0–4</td></tr><tr><td>Anleitung und Quellenangaben</td><td>0–3</td></tr></table>
+`;
+/* ---------- App ---------- */
+const EDITOR="https://scratch.mit.edu/projects/editor/";
+const LV={1:["Stufe 1 – Anfänger","#2f9e5b"],2:["Stufe 2 – Aufbau","#e0a800"],3:["Stufe 3 – Fortgeschritten","#e0556f"]};
+let done={},lastSeen=0;
+try{done=JSON.parse(localStorage.getItem("scratchPlan")||"{}")||{};lastSeen=+localStorage.getItem("scratchLast")||0}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const count=lv=>{const a=L.map((l,i)=>[l,i]).filter(x=>!lv||x[0].level===lv);return[a.filter(x=>done[x[1]]).length,a.length,a.length?a[0][1]:0]};
+const bar=(n,t)=>`<div class="bar"><i style="display:block;width:${n/t*100}%"></i></div>`;
+const edBtn=t=>`<a class="btn go ed" href="${EDITOR}" target="_blank">${t}</a>`;
+
+/* Scratch öffnen: ein schon geöffnetes Fenster wird nur nach vorn geholt, damit nichts verloren geht */
+let win=null;
+function openScratch(side){
+  if(win&&!win.closed){win.focus();return true}
+  const w=Math.round(screen.availWidth/2);
+  win=window.open(EDITOR,"_blank",side?`popup,left=${w},top=0,width=${w},height=${screen.availHeight}`:"");
+  return !!win;
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a.ed");if(a&&!e.ctrlKey&&!e.metaKey){if(openScratch(false))e.preventDefault()}
+  if(e.target.closest(".side-btn"))openScratch(true);
+  const q=e.target.closest(".quiz button");if(q)q.className=q.dataset.ok==="1"?"right":"wrong";
+  if(e.target.closest("#menu"))document.body.classList.toggle("menu");
+  if(e.target.closest("#side a,#side .close"))document.body.classList.remove("menu");
+});
+
+function side(cur){
+  let h='<button class="close" id="close" style="display:none">✕ Schließen</button>',last=0;
+  L.forEach((l,i)=>{if(l.level!==last){last=l.level;h+=`<h4>${LV[last][0]}</h4>`}
+    h+=`<a href="#l${i}" class="${done[i]?"done ":""}${cur===i?"on":""}"><span class="num">${done[i]?"✓":i+1}</span>${l.title}</a>`});
+  $("#side").innerHTML=h;
+  const c=$("#close");c.className="close";c.style.display=matchMedia("(max-width:860px)").matches?"":"none";
+}
+
+function lessonHTML(i){const l=L[i];return `
+  <div class="box goal">🎯 <b>Lernziel:</b> ${l.goal}</div>${l.html}
+  <div class="box task">✏️ <b>Übung:</b> ${l.task}
+    <div class="row tryit">${edBtn("▶ In Scratch ausprobieren")}<button class="side-btn">◫ Scratch daneben öffnen</button></div></div>
+  <div class="box warn">⚠️ <b>Stolperfalle:</b> ${l.mistake}</div>
+  <div class="box quiz">❓ <b>${l.quiz[0]}</b>${l.quiz[1].map((a,j)=>`<button data-ok="${j===l.quiz[2]?1:0}">${esc(a)}</button>`).join("")}</div>`}
+
+const pages={
+home(v){
+  const [n,t]=count(),next=L.findIndex((_,i)=>!done[i]);
+  const go=done[lastSeen]&&next>=0?next:lastSeen;
+  v.innerHTML=`<div class="hero"><h1>Programmieren lernen mit Scratch</h1><div>${n} von ${t} Lektionen geschafft</div>${bar(n,t)}
+  <div class="row"><a class="btn pri" style="background:#fff;color:#075a51" href="#l${go}">📚 ${n||lastSeen?"Weiterlernen":"Jetzt starten"}: Lektion ${go+1}</a>${edBtn("▶ Scratch öffnen")}</div></div>
+  <h2>Deine Lernstufen</h2><div class="grid">${[1,2,3].map(k=>{const [a,b,f]=count(k);return `<a class="tile" style="--c:${LV[k][1]}" href="#l${f}"><b>${LV[k][0]}</b><span>${a} von ${b} geschafft</span>${bar(a,b)}</a>`}).join("")}</div>
+  <h2>Direkt zu Scratch</h2><div class="grid">${[
+    ["projects/editor/","🧩 Editor","Neues Projekt bauen"],["join","👤 Mitmachen","Kostenloses Konto anlegen"],["","🏠 Startseite","Anmelden und Neuigkeiten"],
+    ["ideas","💡 Ideen","Anleitungen von Scratch"],["starter-projects","🚀 Starterprojekte","Fertige Projekte zum Umbauen"],["explore/projects/all","🔭 Entdecken","Projekte anderer ansehen"],["download","💾 Offline-App","Scratch ohne Internet"]
+  ].map(x=>`<a class="tile${x[0]==="projects/editor/"?" ed":""}" style="--c:#ff8c1a" href="https://scratch.mit.edu/${x[0]}" target="_blank"><b>${x[1]} ↗</b><span>${x[2]}</span></a>`).join("")}</div>
+  <div class="box goal">💡 <b>So lernst du am besten:</b> Am Computer in einer Lektion auf „Scratch daneben öffnen“ klicken, dieses Fenster nach links schieben und die Blöcke direkt nachbauen.</div>`;
+},
+lesson(v,i){
+  lastSeen=i;save("scratchLast",i);const l=L[i];
+  v.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${LV[l.level][0]} › Lektion ${i+1} von ${L.length} · ⏱ ${l.time}</div><h2>${l.title}</h2>
+  <div class="panel">${lessonHTML(i)}<label class="done-l"><input type="checkbox" id="chk" ${done[i]?"checked":""}> Lektion abgeschlossen</label></div>
+  <div class="pager">${i?`<a class="btn" href="#l${i-1}">← Zurück</a>`:"<span></span>"}${i<L.length-1?`<a class="btn pri" href="#l${i+1}">Nächste Lektion →</a>`:`<a class="btn pri" href="#home">Zur Übersicht</a>`}</div>`;
+  $("#chk").onchange=e=>{done[i]=e.target.checked;save("scratchPlan",JSON.stringify(done));side(i)};
+  const st=$("#view #stage");
+  if(st){const mv=e=>{const r=st.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));$("#view #dot").style.left=x*100+"%";$("#view #dot").style.top=y*100+"%";$("#view #xy").innerHTML="<b>x: "+Math.round(x*480-240)+", y: "+Math.round(180-y*360)+"</b>"};st.onpointermove=st.onpointerdown=mv}
+},
+proj(v){v.innerHTML="<h2>Projekte Schritt für Schritt</h2>"+P.map(p=>`<details><summary>${p[0]}</summary><div class="body"><ol>${p[1].map(s=>"<li>"+s+"</li>").join("")}</ol><div class="row">${edBtn("▶ In Scratch bauen")}</div></div></details>`).join("")},
+play(v){
+  v.innerHTML=`<h2>Projekt öffnen</h2><div class="panel"><p>Kopiere den Link eines <b>veröffentlichten</b> Scratch-Projekts hier hinein. Du brauchst Internet.</p>
+  <input type="url" id="purl" placeholder="https://scratch.mit.edu/projects/…" aria-label="Projektlink"><div class="row"><button class="pri" id="load">Öffnen</button><a class="btn" href="https://scratch.mit.edu/explore/projects/all" target="_blank">Projekte suchen ↗</a></div><div id="player"></div></div>`;
+  const load=()=>{const val=$("#purl").value.trim(),m=val.match(/projects\/(\d+)/)||val.match(/^(\d+)$/);
+    $("#player").innerHTML=m?`<p><a class="btn go" href="https://scratch.mit.edu/projects/${m[1]}/" target="_blank" rel="noopener">▶ Projekt auf Scratch öffnen ↗</a></p>`:'<div class="box warn">Das ist kein Projektlink. Er enthält „projects/“ und eine Nummer.</div>'};
+  $("#load").onclick=load;$("#purl").onkeydown=e=>{if(e.key==="Enter")load()};
+},
+ref(v){v.innerHTML='<h2>Blocklexikon</h2><input type="search" id="q" placeholder="Block suchen, z. B. Klon, Zufall, warte …"><div class="row" id="cats" style="margin:0 0 8px"></div><div id="reflist"></div>';
+  $("#q").oninput=e=>refs(e.target.value);
+  $("#cats").innerHTML=["Alle",...Object.values(CAT)].map(c=>`<button>${c}</button>`).join("");
+  $("#cats").onclick=e=>{if(e.target.tagName==="BUTTON"){const c=e.target.textContent==="Alle"?"":e.target.textContent;$("#q").value=c;refs(c)}};
+  refs("")},
+help(v){v.innerHTML=HELP},
+teach(v){v.innerHTML=TEACH+'<div class="row"><button class="pri" onclick="print()">🖨️ Alle Lektionen drucken / als PDF</button></div>'}
+};
+const NAV=[["home","🏠 Start"],["l","📚 Lektionen"],["proj","🎮 Projekte"],["play","▶️ Abspielen"],["ref","🔎 Blöcke"],["help","🛠️ Hilfe"],["teach","🗓️ Kursplan"]];
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^l(\d+)$/),v=$("#view");
+  let page=m&&L[+m[1]]?"l":pages[h]&&h!=="lesson"?h:"home";
+  if(page==="l")pages.lesson(v,+m[1]);else pages[page](v);
+  $("#nav").innerHTML=NAV.map(n=>`<a href="#${n[0]==="l"?"l"+lastSeen:n[0]}" class="${n[0]===page?"on":""}">${n[1]}</a>`).join("");
+  side(page==="l"?+m[1]:-1);document.body.classList.remove("menu");scrollTo(0,0);
+}
+$("#printall").innerHTML="<h1>Scratch Lehrplan</h1>"+L.map((l,i)=>`<h2>${i+1}. ${l.title}</h2>${lessonHTML(i)}`).join("");
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
